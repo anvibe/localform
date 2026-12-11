@@ -1,8 +1,20 @@
 # Localform
 
-**Select. Change. Apply.** A lightweight Chrome extension for visually editing websites running on `localhost`, then handing the changes to Claude Code, Cursor or Codex as an implementation prompt.
+**Select. Change. Apply.** Edit the website you are building directly in Chrome, then let Claude Code, Cursor or Codex write the changes into your code.
 
-The website is the canvas. There is no sidebar, no layers panel and no separate editor: just a small toolbar, selection outlines, handles and a contextual popover that adapts to what you select.
+![Localform: edit a localhost page visually, and the changes sync to Claude Code, which applies them to your source files](docs/hero.svg)
+
+The website is the canvas. There is no sidebar, no layers panel and no separate editor: just a small toolbar, selection outlines, handles and a popover that adapts to what you select.
+
+## How it works
+
+1. **Select.** Open your site on `localhost` and click the Localform icon. Click any heading, button, image or section.
+2. **Change.** A small popover shows the right controls for that element: font, size, colour, spacing, layout, images. Double-click text to rewrite it. Drag handles to change padding, margin and gap. Everything can be undone.
+3. **Apply.** Your edits are only a preview in the browser. To make them real, either:
+   - **with Claude Code:** changes sync automatically through the local [`localform-mcp`](packages/mcp) helper. Ask Claude Code to *"apply my Localform changes"* and it edits the right files; or
+   - **with any AI tool:** click **Copy changes for AI** and paste the prompt into Cursor, Codex or any chat.
+
+**Private by design:** it only works on local addresses, runs only when you click it, never reads password fields, and sends nothing to the internet.
 
 ---
 
