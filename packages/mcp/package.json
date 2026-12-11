@@ -1,7 +1,7 @@
 {
   "name": "localform-mcp",
   "version": "0.1.0",
-  "description": "Connects the Localform Chrome extension to Claude Code and other MCP clients: visual edits made on localhost sync automatically, no copy and paste.",
+  "description": "Connects the Localform Chrome extension to Claude Code, Gemini CLI, Google Antigravity and other MCP clients: visual edits made on localhost sync automatically.",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -17,12 +17,15 @@
     "node": ">=18.17"
   },
   "keywords": [
-    "mcp",
-    "claude-code",
+    "antigravity",
     "chrome-extension",
-    "visual-editor",
+    "claude-code",
+    "cursor",
+    "design",
+    "gemini-cli",
     "localhost",
-    "design"
+    "mcp",
+    "visual-editor"
   ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

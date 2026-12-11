@@ -6,7 +6,7 @@ Copy these into the Chrome Web Store developer dashboard.
 Localform: visual editor for localhost
 
 ## Summary (max 132 characters)
-Edit your localhost site visually (text, spacing, colours, layout), then let Claude Code or Cursor apply the changes to your code.
+Edit your localhost site visually (text, spacing, colours, layout), then let your AI agent apply them to your code.
 
 ## Category
 Developer Tools
@@ -24,8 +24,8 @@ WHAT YOU CAN DO
 • Review every change in a list with original → new values
 
 HAND IT TO YOUR AI
-• Copy changes for AI: a precise prompt with selectors and original → new values, for Claude Code, Cursor or Codex
-• Or install the free local helper (npx localform-mcp) and your changes sync to Claude Code automatically. Just ask it to "apply my Localform changes".
+• Copy changes for AI: a precise prompt with selectors and original → new values, for Claude Code, Gemini, Antigravity, Cursor or Codex
+• Or install the free local helper (npx localform-mcp) and your changes sync automatically to Claude Code, Gemini CLI or Antigravity. Just ask it to "apply my Localform changes".
 • Copy CSS or JSON if you prefer to apply them yourself
 
 PRIVATE BY DESIGN
@@ -56,6 +56,6 @@ https://github.com/anvibe/localform/blob/main/PRIVACY.md (the repo must be publi
 
 ## Assets to prepare
 - Icon 128×128: public/icons/128.png (done)
-- At least 1 screenshot, 1280×800 (up to 5): popover on a text element, spacing handles, changes panel, "Synced to Claude Code", Claude Code applying the changes
+- At least 1 screenshot, 1280×800 (up to 5): popover on a text element, spacing handles, changes panel, "Synced to your AI agent", the agent applying the changes
 - Small promo tile 440×280 (optional but recommended)
 - Short YouTube demo, 30–60 s (optional)

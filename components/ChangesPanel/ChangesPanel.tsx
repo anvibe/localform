@@ -108,11 +108,11 @@ export function ChangesPanel() {
           <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${bridge === 'connected' ? 'bg-emerald-400' : 'bg-zinc-500'}`} />
           {bridge === 'connected' ? (
             <span className="text-lf-muted">
-              <span className="text-lf-text">Sent to Claude Code.</span> Ask it to “apply my Localform changes”.
+              <span className="text-lf-text">Sent to your AI agent.</span> Ask it to “apply my Localform changes”.
             </span>
           ) : (
             <span className="text-lf-muted">
-              Not connected to Claude Code. Open a Claude Code session with Localform installed, or copy the changes below.
+              No AI agent connected. Open Claude Code, Gemini CLI or Antigravity with Localform installed, or copy the changes below.
             </span>
           )}
         </div>

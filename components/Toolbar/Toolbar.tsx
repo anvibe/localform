@@ -154,7 +154,7 @@ export function Toolbar() {
         </div>
         <div className="relative">
           <ToolButton
-            tip={bridge === 'connected' ? 'Export changes · synced to Claude Code' : 'Export changes'}
+            tip={bridge === 'connected' ? 'Export changes · synced to your AI agent' : 'Export changes'}
             active={panel === 'export'}
             onClick={() => togglePanel('export')}
           >

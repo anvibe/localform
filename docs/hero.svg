@@ -173,6 +173,6 @@
   <!-- Footer chips -->
   <g font-size="12.5" fill="#A1A1AA">
     <text x="890" y="556">Chrome extension · works on localhost</text>
-    <text x="890" y="578">Claude Code · Cursor · Codex</text>
+    <text x="890" y="578">Claude Code · Gemini CLI · Antigravity · Cursor</text>
   </g>
 </svg>

@@ -39,7 +39,7 @@ test.beforeAll(async () => {
 
   context = await chromium.launchPersistentContext('', {
     headless: true,
-    executablePath: process.env.CHROME_PATH || undefined,
+    ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chromium' }),
     args: [`--disable-extensions-except=${EXTENSION}`, `--load-extension=${EXTENSION}`],
   });
   worker = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker'));
@@ -86,11 +86,11 @@ test('changes made in the browser reach Claude Code and can be marked applied', 
 
   // The export menu shows the connection.
   await page.getByRole('toolbar', { name: 'Localform' }).getByRole('button', { name: /Export changes/ }).click();
-  await expect(page.getByText('Synced to Claude Code', { exact: true })).toBeVisible();
+  await expect(page.getByText('Synced to your AI agent', { exact: true })).toBeVisible();
   await page.keyboard.press('Escape');
 
   expect(text(await client.callTool({ name: 'localform_mark_applied', arguments: { url: URL } }))).toContain('Marked as applied');
-  await expect(page.getByText('Claude Code applied these changes to your code.')).toBeVisible({ timeout: 8000 });
+  await expect(page.getByText('Your AI agent applied these changes to your code.')).toBeVisible({ timeout: 8000 });
   await page.getByRole('button', { name: 'Clear preview' }).click();
   await expect.poll(fontSize).toBe('72px');
 

@@ -30,7 +30,7 @@ test.beforeAll(async () => {
   test.skip(!existsSync(EXTENSION), 'Build the extension first (npm run build).');
   context = await chromium.launchPersistentContext('', {
     headless: true,
-    executablePath: process.env.CHROME_PATH || undefined,
+    ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chromium' }),
     args: [`--disable-extensions-except=${EXTENSION}`, `--load-extension=${EXTENSION}`],
     viewport: { width: 1280, height: 860 },
   });

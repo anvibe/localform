@@ -36,7 +36,7 @@ export interface EditorState {
   toolbarOffset: { x: number; y: number } | null;
   /** Live value shown while dragging a handle. */
   dragLabel: { x: number; y: number; text: string } | null;
-  /** Connection to the local Claude Code bridge. */
+  /** Connection to the local AI agent bridge (localform-mcp). */
   bridge: 'unavailable' | 'unknown' | 'connected' | 'offline';
 }
 

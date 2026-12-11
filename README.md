@@ -1,6 +1,6 @@
 # Localform
 
-**Select. Change. Apply.** Edit the website you are building directly in Chrome, then let Claude Code, Cursor or Codex write the changes into your code.
+**Select. Change. Apply.** Edit the website you are building directly in Chrome, then let Claude Code, Gemini, Antigravity, Cursor or Codex write the changes into your code.
 
 ![Localform: edit a localhost page visually, and the changes sync to Claude Code, which applies them to your source files](docs/hero.svg)
 
@@ -11,7 +11,7 @@ The website is the canvas. There is no sidebar, no layers panel and no separate 
 1. **Select.** Open your site on `localhost` and click the Localform icon. Click any heading, button, image or section.
 2. **Change.** A small popover shows the right controls for that element: font, size, colour, spacing, layout, images. Double-click text to rewrite it. Drag handles to change padding, margin and gap. Everything can be undone.
 3. **Apply.** Your edits are only a preview in the browser. To make them real, either:
-   - **with Claude Code:** changes sync automatically through the local [`localform-mcp`](packages/mcp) helper. Ask Claude Code to *"apply my Localform changes"* and it edits the right files; or
+   - **with Claude Code, Gemini CLI or Antigravity:** changes sync automatically through the local [`localform-mcp`](packages/mcp) helper. Ask your agent to *"apply my Localform changes"* and it edits the right files; or
    - **with any AI tool:** click **Copy changes for AI** and paste the prompt into Cursor, Codex or any chat.
 
 **Private by design:** it only works on local addresses, runs only when you click it, never reads password fields, and sends nothing to the internet.
@@ -71,15 +71,52 @@ For development with auto-rebuild run `npm run dev` (WXT opens a Chrome window w
 | Image | Image (replace by URL or local file preview, W/H with ratio lock, object-fit, position, radius, opacity) · Box · Style |
 | Container | Layout (display, flex direction, 3×3 alignment pad, distribution, wrap, gap, grid columns, padding, margin) · Size (W/H, min/max, overflow, reorder) · Style |
 
-### Send changes to Claude Code automatically (no copy and paste)
+### Send changes to your AI agent automatically (no copy and paste)
 
-A small local bridge, [`localform-mcp`](packages/mcp), receives your changes from the extension and gives them to Claude Code through MCP tools.
+A small local bridge, [`localform-mcp`](packages/mcp), receives your changes from the extension and gives them to your coding agent through MCP. It works with **Claude Code, Gemini CLI, Google Antigravity**, Cursor and any other MCP client.
 
-**One-time setup:**
+**One-time setup**: add the Localform MCP server to the tool you use.
+
+<details open>
+<summary><b>Claude Code</b></summary>
 
 ```bash
 claude mcp add --scope user localform -- npx -y localform-mcp
 ```
+</details>
+
+<details>
+<summary><b>Gemini CLI</b></summary>
+
+```bash
+gemini mcp add --scope user localform npx -y localform-mcp
+```
+Check it with `/mcp` inside Gemini CLI.
+</details>
+
+<details>
+<summary><b>Google Antigravity</b></summary>
+
+In the Agent panel, open the **…** menu → **MCP Servers** → **Manage MCP Servers** → **View raw config**, and add:
+
+```json
+{
+  "mcpServers": {
+    "localform": {
+      "command": "npx",
+      "args": ["-y", "localform-mcp"]
+    }
+  }
+}
+```
+Save, then refresh the server list. (Merge `localform` into `mcpServers` if the file already has other servers.)
+</details>
+
+<details>
+<summary><b>Cursor, Windsurf, VS Code and other MCP clients</b></summary>
+
+Add a stdio server named `localform` with command `npx` and args `["-y", "localform-mcp"]`. In Cursor that is `~/.cursor/mcp.json`, using the same JSON as Antigravity above.
+</details>
 
 Optional, so changes sync even when no Claude Code session is open (macOS and Linux; starts at login):
 
@@ -89,13 +126,13 @@ npx localform-mcp install
 
 **Every day:**
 
-1. Edit visually in the browser. The export icon gets a green dot and the Export menu says **Synced to Claude Code**.
-2. In a Claude Code session opened in your website's project, say **"apply my Localform changes"**. It calls `localform_get_changes`, edits your source files, then calls `localform_mark_applied`.
-3. The page reloads with the real code. Localform shows **"Claude Code applied these changes"**: click **Clear preview** to drop the temporary browser overrides.
+1. Edit visually in the browser. The export icon gets a green dot and the Export menu says **Synced to your AI agent**.
+2. In your agent (Claude Code, Gemini CLI, Antigravity…) opened on your website's project, say **"apply my Localform changes"**. It calls `localform_get_changes`, edits your source files, then calls `localform_mark_applied`.
+3. The page reloads with the real code. Localform shows **"Your AI agent applied these changes"**: click **Clear preview** to drop the temporary browser overrides.
 
 MCP tools: `localform_get_changes` (optional `url`, `format: prompt | json | both`), `localform_list_pages`, `localform_mark_applied`. There is also an MCP prompt, `/mcp__localform__apply`.
 
-How it works: the bridge listens on `127.0.0.1:7457` (change with `LOCALFORM_PORT`) and keeps pending changes in `~/.localform/changes.json`. It only accepts requests from the Chrome extension (web pages are rejected) and never contacts the internet. If several Claude Code sessions run it, the first owns the port and the others read the same file. Copy changes for AI still works without the bridge.
+How it works: the bridge listens on `127.0.0.1:7457` (change with `LOCALFORM_PORT`) and keeps pending changes in `~/.localform/changes.json`. It only accepts requests from the Chrome extension (web pages are rejected) and never contacts the internet. If several agent sessions run it, the first owns the port and the others read the same file. Copy changes for AI still works without the bridge.
 
 ### Export
 

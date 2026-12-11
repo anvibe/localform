@@ -48,7 +48,7 @@ export function ExportMenu() {
         <span className="flex flex-col">
           <span className="text-[12.5px] font-medium">Copy changes for AI</span>
           <span className="text-[10.5px] text-white/75">
-            Prompt for Claude Code, Cursor or Codex · {elements} element{elements === 1 ? '' : 's'}
+            Prompt for Claude, Gemini, Cursor or Codex · {elements} element{elements === 1 ? '' : 's'}
           </span>
         </span>
       )}
@@ -114,14 +114,14 @@ function BridgeStatus({ state, count }: { state: 'unknown' | 'connected' | 'offl
       <span className={`mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full ${connected ? 'bg-emerald-400' : 'bg-zinc-500'}`} />
       <div className="flex min-w-0 flex-col gap-0.5">
         <span className="text-[12px] font-medium text-lf-text">
-          {connected ? (count > 0 ? 'Synced to Claude Code' : 'Connected to Claude Code') : 'Claude Code bridge not running'}
+          {connected ? (count > 0 ? 'Synced to your AI agent' : 'AI agent connected') : 'No AI agent connected'}
         </span>
         <span className="text-[10.5px] leading-[14px] text-lf-muted">
           {connected
             ? count > 0
-              ? 'Changes sync automatically. In Claude Code, ask: \u201capply my Localform changes\u201d.'
+              ? 'Changes sync automatically. In Claude Code, Gemini CLI or Antigravity, ask: \u201capply my Localform changes\u201d.'
               : 'Your changes will sync automatically as you edit.'
-            : 'Open a Claude Code session with Localform installed to skip copy and paste.'}
+            : 'Add the Localform MCP server to Claude Code, Gemini CLI or Antigravity to skip copy and paste.'}
         </span>
       </div>
     </div>

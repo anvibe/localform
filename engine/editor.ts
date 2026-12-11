@@ -628,7 +628,7 @@ export class Editor {
     }, 3200);
   }
 
-  /* ------------------------------ Claude Code bridge ------------------------- */
+  /* ------------------------------ AI agent bridge ---------------------------- */
 
   /**
    * Changes are pushed automatically to the local bridge (localform-mcp, packages/mcp) so Claude Code
@@ -650,7 +650,7 @@ export class Editor {
     if (res.status === 'applied' && this.changes.size > 0 && !this.appliedNotified) {
       this.appliedNotified = true;
       showToast({
-        message: 'Claude Code applied these changes to your code.',
+        message: 'Your AI agent applied these changes to your code.',
         tone: 'success',
         sticky: true,
         action: {
