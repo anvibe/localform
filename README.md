@@ -18,17 +18,31 @@ The website is the canvas. There is no sidebar, no layers panel and no separate 
 
 ---
 
-## Install (unpacked)
+## Install
+
+Localform is not in the Chrome Web Store yet, so you build it once and load it into Chrome yourself. You need [Node.js](https://nodejs.org) 18.17 or newer and Git.
+
+**1. Get the code and build it**
 
 ```bash
+git clone https://github.com/anvibe/localform.git
+cd localform
 npm install
 npm run build
 ```
 
+This creates the extension in the `dist/chrome-mv3` folder.
+
+**2. Load it into Chrome**
+
 1. Open `chrome://extensions`.
 2. Turn on **Developer mode** (top right).
-3. Click **Load unpacked** and choose the `dist/chrome-mv3` folder.
-4. Pin Localform to the toolbar.
+3. Click **Load unpacked** and choose the `localform/dist/chrome-mv3` folder.
+4. Click the puzzle icon in the Chrome toolbar and pin Localform.
+
+Keep the `localform` folder: Chrome loads the extension from it. To update later, run `git pull`, `npm install` and `npm run build` in that folder, then click the reload arrow on the Localform card in `chrome://extensions`.
+
+**3. (Optional) Connect your AI agent**: see [Send changes to your AI agent automatically](#send-changes-to-your-ai-agent-automatically-no-copy-and-paste).
 
 For development with auto-rebuild run `npm run dev` (WXT opens a Chrome window with the extension loaded).
 
@@ -76,6 +90,14 @@ For development with auto-rebuild run `npm run dev` (WXT opens a Chrome window w
 A small local bridge, [`localform-mcp`](packages/mcp), receives your changes from the extension and gives them to your coding agent through MCP. It works with **Claude Code, Gemini CLI, Google Antigravity**, Cursor and any other MCP client.
 
 **One-time setup**: add the Localform MCP server to the tool you use.
+
+> **Not on npm yet.** Until `localform-mcp` is published, the `npx -y localform-mcp` commands below won't work. Use the copy in the folder you cloned instead: replace `npx -y localform-mcp` with `node /full/path/to/localform/packages/mcp/bin/localform-mcp.mjs` (run `npm install` in `localform` first). For example, in Claude Code:
+>
+> ```bash
+> claude mcp add --scope user localform -- node "$PWD/packages/mcp/bin/localform-mcp.mjs"
+> ```
+>
+> (Run that from inside the `localform` folder so `$PWD` is the right path.) In JSON configs use `"command": "node"` and `"args": ["/full/path/to/localform/packages/mcp/bin/localform-mcp.mjs"]`.
 
 <details open>
 <summary><b>Claude Code</b></summary>
