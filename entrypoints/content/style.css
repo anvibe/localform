@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Everything here lives inside Localform's shadow root. `all: initial` on the host stops
+ * the website's inherited styles (font, colour, line-height…) from leaking into the editor.
+ */
+:host {
+  all: initial !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  pointer-events: none !important;
+  display: block !important;
+  contain: layout style !important;
+}
+
+.lf-root {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  color: #fafafa;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'cv11', 'ss01';
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+}
+
+:where(.lf-root) *,
+:where(.lf-root) *::before,
+:where(.lf-root) *::after {
+  box-sizing: border-box;
+  margin: 0;
+  border: 0 solid #3f3f46;
+}
+
+:where(.lf-root) button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  padding: 0;
+  cursor: default;
+  line-height: inherit;
+  text-transform: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+:where(.lf-root) input,
+:where(.lf-root) select,
+:where(.lf-root) textarea {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  outline: none;
+  padding: 0;
+  min-width: 0;
+  line-height: inherit;
+}
+
+:where(.lf-root) input::placeholder {
+  color: #71717a;
+}
+
+:where(.lf-root) select {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+:where(.lf-root) select option {
+  background: #27272a;
+  color: #fafafa;
+}
+
+:where(.lf-root) input[type='number']::-webkit-inner-spin-button,
+:where(.lf-root) input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+:where(.lf-root) svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.lf-interactive {
+  pointer-events: auto;
+}
+
+.lf-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.lf-scroll::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 3px;
+}
+.lf-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lf-focus:focus-visible {
+  outline: 1.5px solid #8b5cf6;
+  outline-offset: 1px;
+}
+
+@keyframes lf-pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.lf-pop {
+  animation: lf-pop 120ms ease-out;
+}
+
+.lf-tip {
+  position: relative;
+}
+.lf-tip > .lf-tip-label {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(2px);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 100ms ease, transform 100ms ease;
+  transition-delay: 0ms;
+}
+.lf-tip:hover > .lf-tip-label {
+  opacity: 1;
+  transform: translateX(-50%);
+  transition-delay: 350ms;
+}
+.lf-tip-below > .lf-tip-label {
+  bottom: auto;
+  top: calc(100% + 6px);
+}
+
+.lf-checker {
+  background-image: linear-gradient(45deg, #52525b 25%, transparent 25%),
+    linear-gradient(-45deg, #52525b 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #52525b 75%),
+    linear-gradient(-45deg, transparent 75%, #52525b 75%);
+  background-size: 6px 6px;
+  background-position: 0 0, 0 3px, 3px -3px, -3px 0;
+  background-color: #a1a1aa;
+}
