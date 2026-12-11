@@ -4,6 +4,8 @@
 
 ![Localform: edit a localhost page visually, and the changes sync to Claude Code, which applies them to your source files](docs/hero.svg)
 
+**[Download for Chrome](https://github.com/anvibe/localform/releases/latest/download/localform-chrome.zip)** · [Install steps](#install) · Free and open source (MIT)
+
 The website is the canvas. There is no sidebar, no layers panel and no separate editor: just a small toolbar, selection outlines, handles and a popover that adapts to what you select.
 
 ## How it works
@@ -20,9 +22,25 @@ The website is the canvas. There is no sidebar, no layers panel and no separate 
 
 ## Install
 
-Localform is not in the Chrome Web Store yet, so you build it once and load it into Chrome yourself. You need [Node.js](https://nodejs.org) 18.17 or newer and Git.
+Localform is not in the Chrome Web Store yet, so you add it to Chrome yourself. It takes a minute.
 
-**1. Get the code and build it**
+**1. Download it**
+
+**[Download localform-chrome.zip](https://github.com/anvibe/localform/releases/latest/download/localform-chrome.zip)** (latest release) and unzip it. You get a `localform-chrome` folder.
+
+**2. Load it into Chrome**
+
+1. Open `chrome://extensions`.
+2. Turn on **Developer mode** (top right).
+3. Click **Load unpacked** and choose the `localform-chrome` folder.
+4. Click the puzzle icon in the Chrome toolbar and pin Localform.
+
+Keep the folder: Chrome loads the extension from it. To update, download the new zip from [Releases](https://github.com/anvibe/localform/releases), replace the folder's contents and click the reload arrow on the Localform card in `chrome://extensions`.
+
+<details>
+<summary>Or build it from source</summary>
+
+You need [Node.js](https://nodejs.org) 18.17 or newer and Git.
 
 ```bash
 git clone https://github.com/anvibe/localform.git
@@ -31,16 +49,8 @@ npm install
 npm run build
 ```
 
-This creates the extension in the `dist/chrome-mv3` folder.
-
-**2. Load it into Chrome**
-
-1. Open `chrome://extensions`.
-2. Turn on **Developer mode** (top right).
-3. Click **Load unpacked** and choose the `localform/dist/chrome-mv3` folder.
-4. Click the puzzle icon in the Chrome toolbar and pin Localform.
-
-Keep the `localform` folder: Chrome loads the extension from it. To update later, run `git pull`, `npm install` and `npm run build` in that folder, then click the reload arrow on the Localform card in `chrome://extensions`.
+Then load the `localform/dist/chrome-mv3` folder with **Load unpacked**.
+</details>
 
 **3. (Optional) Connect your AI agent**: see [Send changes to your AI agent automatically](#send-changes-to-your-ai-agent-automatically-no-copy-and-paste).
 
@@ -91,7 +101,7 @@ A small local bridge, [`localform-mcp`](packages/mcp), receives your changes fro
 
 **One-time setup**: add the Localform MCP server to the tool you use.
 
-> **Not on npm yet.** Until `localform-mcp` is published, the `npx -y localform-mcp` commands below won't work. Use the copy in the folder you cloned instead: replace `npx -y localform-mcp` with `node /full/path/to/localform/packages/mcp/bin/localform-mcp.mjs` (run `npm install` in `localform` first). For example, in Claude Code:
+> **Not on npm yet.** Until `localform-mcp` is published, the `npx -y localform-mcp` commands below won't work. Run it from a copy of this repository instead: `git clone https://github.com/anvibe/localform.git`, then `cd localform` and `npm install`, and replace `npx -y localform-mcp` with `node /full/path/to/localform/packages/mcp/bin/localform-mcp.mjs`. For example, in Claude Code:
 >
 > ```bash
 > claude mcp add --scope user localform -- node "$PWD/packages/mcp/bin/localform-mcp.mjs"
