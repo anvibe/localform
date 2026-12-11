@@ -29,4 +29,4 @@ If you install the optional `localform-mcp` helper, the extension sends your edi
 
 ## Contact
 
-Questions: open an issue on the project's GitHub repository.
+Questions: open an issue at https://github.com/anvibe/localform/issues.

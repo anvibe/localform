@@ -48,5 +48,13 @@
   "workspaces": [
     "packages/*"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anvibe/localform.git"
+  },
+  "homepage": "https://github.com/anvibe/localform#readme",
+  "bugs": {
+    "url": "https://github.com/anvibe/localform/issues"
+  }
 }

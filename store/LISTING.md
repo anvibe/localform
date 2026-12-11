@@ -52,7 +52,7 @@ No, the extension does not use remote code.
 Collects none of the listed data types. Certify: no selling, no use unrelated to the single purpose, no creditworthiness use.
 
 ## Privacy policy URL
-Link to PRIVACY.md on GitHub (for example https://github.com/<you>/localform/blob/main/PRIVACY.md).
+https://github.com/anvibe/localform/blob/main/PRIVACY.md (the repo must be public, or host the page elsewhere).
 
 ## Assets to prepare
 - Icon 128×128: public/icons/128.png (done)
